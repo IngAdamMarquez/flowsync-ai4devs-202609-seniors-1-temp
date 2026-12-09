@@ -101,6 +101,15 @@ La columna de la derecha de la tabla del módulo, rellena para mis cinco trabajo
   roto: es la frontera de confianza de la lección 4 funcionando. Pero el efecto práctico es que **de
   los cinco trabajos, dos no se ven correr nunca aquí**.
 
+- **Y, en este pull request concreto, nada en absoluto.** Comprobado tras abrirlo: los cuatro
+  workflows del repositorio —`CI`, `OpenAPI`, `revisor` y `chromatic`— quedaron encolados con
+  estado `action_required`, **0 segundos de ejecución**, esperando a que un mantenedor los apruebe,
+  porque en un repositorio público las Actions de quien colabora por primera vez no arrancan solas.
+  Así que **de los cinco trabajos que escribí, los cinco llevan ejecutados cero**: dos no correrían
+  igualmente por venir de un fork, y los otros tres ni siquiera han empezado. Lo único que afirma
+  algo sobre este pipeline hoy es **`make ci-lint` en mi máquina**, que es precisamente la capa que
+  la lección 3 describe como la que *«vive en tu configuración»*.
+
 **Mi duda:** la que más me incomoda de la lista no es ninguna de las que faltan, sino la cuarta.
 Fijar acciones a un SHA es la disciplina que el módulo pide, y **la herramienta que valida el
 pipeline no comprueba la parte que importa de esa disciplina**. Un `@PENDIENTE-SHA` olvidado llega
